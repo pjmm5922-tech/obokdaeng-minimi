@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>오복댕미니미</title>
+  <meta name="description" content="귀여운 햄스터 비서와 함께하는 오늘의 건설·안전보건 브리핑과 작은 하루 도구들" />
+  <meta name="theme-color" content="#fdfbf7" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="오복댕미니미" />
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <style>
+    :root {
+      --bg: #fdfbf7;
+      --surface: #ffffff;
+      --text: #2c241e;
+      --text-muted: #7f7267;
+      --border: #efe6da;
+      --accent: #e67e22;
+
+      --mint-bg: #eef7ef;
+      --mint-border: #d5ebd8;
+      --mint-btn: #5d9c67;
+
+      --yellow-bg: #fdf6e2;
+      --yellow-border: #f3e4b8;
+      --yellow-btn: #e09f2d;
+
+      --lavender-bg: #f3effb;
+      --lavender-border: #dfd6f2;
+      --lavender-btn: #8872c4;
+
+      --peach-bg: #fdf0ec;
+      --peach-border: #f5d8cf;
+      --peach-btn: #d96b52;
+
+      --sky-bg: #eef5fc;
+      --sky-border: #cfe0f5;
+
+      --shadow: 0 6px 22px rgba(60, 40, 20, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #181411;
+        --surface: #241e19;
+        --text: #f5ede5;
+        --text-muted: #b3a496;
+        --border: #3a3028;
+        --accent: #f3953d;
+
+        --mint-bg: #1b2b20;
+        --mint-border: #2c4734;
+        --mint-btn: #4f945b;
+
+        --yellow-bg: #2d2618;
+        --yellow-border: #493d24;
+        --yellow-btn: #d49428;
+
+        --lavender-bg: #262033;
+        --lavender-border: #3d3352;
+        --lavender-btn: #8770c7;
+
+        --peach-bg: #30201c;
+        --peach-border: #4f332c;
+        --peach-btn: #d4654d;
+
+        --sky-bg: #1a2634;
+        --sky-border: #2b3f57;
+
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    body {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 14px calc(40px + env(safe-area-inset-bottom));
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--peach-border);
+      flex-shrink: 0;
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: Jua, "Pretendard Variable", Pretendard, sans-serif;
+      font-size: 21px;
+      font-weight: 400;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .snack-pill,
+    .install-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .install-chip {
+      background: var(--mint-bg);
+      border-color: var(--mint-border);
+      color: var(--mint-btn);
+    }
+
+    .install-chip[hidden] {
+      display: none;
+    }
+
+    /* Hero */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 16px 14px 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .speech-bubble {
+      position: relative;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: var(--text);
+      max-width: 380px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+      transition: transform 0.12s ease;
+      word-break: keep-all;
+    }
+
+    .speech-bubble:active {
+      transform: scale(0.98);
+    }
+
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      width: 11px;
+      height: 11px;
+      background: var(--bg);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      transform: translateX(-50%) rotate(45deg);
+    }
+
+    .office-img-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+      aspect-ratio: 1 / 1;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #ffffff;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .office-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.15s ease;
+    }
+
+    .office-img-wrap:active .office-img {
+      transform: scale(0.98);
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.85); }
+      100% { opacity: 0; transform: translateY(-48px) scale(1.25); }
+    }
+
+    .float-emoji {
+      position: absolute;
+      font-size: 22px;
+      pointer-events: none;
+      animation: floatUp 0.95s ease-out forwards;
+      z-index: 5;
+    }
+
+    .status-strip {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 3px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .stat-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+
+    .stat-circle.green { background: var(--mint-bg); border: 1px solid var(--mint-border); }
+    .stat-circle.blue { background: #e8f1fb; border: 1px solid #cde0f5; }
+    .stat-circle.yellow { background: var(--yellow-bg); border: 1px solid var(--yellow-border); }
+    .stat-circle.purple { background: var(--lavender-bg); border: 1px solid var(--lavender-border); }
+
+    @media (prefers-color-scheme: dark) {
+      .stat-circle.blue { background: #1d2b3b; border-color: #2f4661; }
+    }
+
+    .stat-val {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Grid */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .dash-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .widget {
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .widget.mint { background: var(--mint-bg); border-color: var(--mint-border); }
+    .widget.yellow { background: var(--yellow-bg); border-color: var(--yellow-border); }
+    .widget.lavender { background: var(--lavender-bg); border-color: var(--lavender-border); }
+    .widget.peach { background: var(--peach-bg); border-color: var(--peach-border); }
+    .widget.sky { background: var(--sky-bg); border-color: var(--sky-border); }
+
+    .widget-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .widget-title {
+      margin: 0;
+      font-family: Jua, "Pretendard Variable", Pretendard, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .widget-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    /* Briefing */
+    .briefing-widget {
+      margin-bottom: 12px;
+    }
+
+    .briefing-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .briefing-item {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .briefing-item:active {
+      transform: scale(0.99);
+    }
+
+    .briefing-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--sky-border);
+      color: #1f3b58;
+      margin-bottom: 4px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .briefing-tag { color: #dce9f7; }
+    }
+
+    .briefing-title {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 3px;
+    }
+
+    .briefing-summary {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Tasks */
+    .filter-row,
+    .sub-filter-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+      overflow-x: auto;
+      min-width: 0;
+      scrollbar-width: none;
+    }
+
+    .sub-filter-row {
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .sub-filter-row.hidden {
+      display: none;
+    }
+
+    .sub-chip {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sub-chip.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--surface);
+    }
+
+    .chip {
+      border: 1px solid var(--mint-border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .chip.active {
+      background: var(--mint-btn);
+      border-color: var(--mint-btn);
+      color: #fff;
+    }
+
+    .add-form {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .input:focus {
+      border-color: var(--mint-btn);
+    }
+
+    .select-tag {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 0 6px;
+      font-size: 12px;
+      font-family: inherit;
+      max-width: 108px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: none;
+      border-radius: 11px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      color: #fff;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.1s ease;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .pill-btn.mint { background: var(--mint-btn); }
+    .pill-btn.yellow { background: var(--yellow-btn); }
+    .pill-btn.peach { background: var(--peach-btn); }
+
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .task-item.done {
+      opacity: 0.58;
+    }
+
+    .task-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid var(--mint-btn);
+      background: var(--surface);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 1px;
+      padding: 0;
+    }
+
+    .task-item.done .task-check {
+      background: var(--mint-btn);
+    }
+
+    .task-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .task-item.done .task-title {
+      text-decoration: line-through;
+    }
+
+    .task-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .del-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 15px;
+      cursor: pointer;
+      padding: 0 4px;
+      line-height: 1;
+    }
+
+    /* Timer */
+    .timer-display {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 34px;
+      font-weight: 700;
+      text-align: center;
+      margin: 6px 0 4px;
+      letter-spacing: 0.02em;
+    }
+
+    .timer-desc {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .timer-actions {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .ghost-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Memo */
+    .memo-area {
+      width: 100%;
+      min-height: 92px;
+      border: 1px solid var(--lavender-border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 11px;
+      font-family: inherit;
+      font-size: 13.5px;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+    }
+
+    /* Rows / links */
+    .prompt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .prompt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+
+    .prompt-row:active {
+      transform: scale(0.985);
+    }
+
+    .prompt-arrow {
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .snack-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .snack-row .ghost-btn {
+      flex: 1;
+    }
+
+    /* Hobbies */
+    .hobby-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hobby-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      padding: 10px 6px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.1s ease;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .hobby-card:active {
+      transform: scale(0.97);
+    }
+
+    .hobby-emoji {
+      font-size: 22px;
+      line-height: 1.1;
+    }
+
+    .hobby-name {
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .hobby-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 14px 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 20px);
+      max-width: min(92vw, 420px);
+      padding: 11px 16px;
+      border-radius: 14px;
+      background: rgba(44, 36, 30, 0.94);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 50;
+      word-break: keep-all;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon"><img src="icon-192.png" alt="" /></div>
+      <h1>오복댕미니미</h1>
+    </div>
+    <div class="top-actions">
+      <button class="install-chip" id="installChip" type="button" hidden>📲 설치</button>
+      <button class="snack-pill" id="snackPill" type="button">
+        <span id="snackLabel">🌻 0 · ☕ 0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero-card">
+    <div class="speech-bubble" id="speechBubble" role="button" tabindex="0">
+      안녕하세요! 햄찌 비서 오복댕미니미예요. 오늘 챙길 일은 제가 책상 위에 다 올려 뒀어요 🐹💼
+    </div>
+
+    <div class="office-img-wrap" id="officeHero" role="button" tabindex="0" aria-label="햄스터 비서 쓰다듬기">
+      <img class="office-img" src="office.jpg" alt="아늑한 오피스 책상에서 노트북으로 일하는 귀여운 햄스터 비서" />
+    </div>
+
+    <div class="status-strip">
+      <button class="stat-item" id="statWork" type="button">
+        <div class="stat-circle green">✅</div>
+        <div class="stat-val" id="workStateVal">근무 중</div>
+        <div class="stat-lbl">비서실</div>
+      </button>
+      <button class="stat-item" id="statTasks" type="button">
+        <div class="stat-circle blue">📋</div>
+        <div class="stat-val" id="taskStatVal">0건</div>
+        <div class="stat-lbl">남은 할 일</div>
+      </button>
+      <button class="stat-item" id="statSnack" type="button">
+        <div class="stat-circle yellow">🌻</div>
+        <div class="stat-val" id="sunflowerStatVal">0개</div>
+        <div class="stat-lbl">해바라기씨</div>
+      </button>
+      <button class="stat-item" id="statTimer" type="button">
+        <div class="stat-circle purple">⏱️</div>
+        <div class="stat-val" id="focusStatVal">대기</div>
+        <div class="stat-lbl">집중 모드</div>
+      </button>
+    </div>
+  </section>
+
+  <section class="widget briefing-widget sky" id="briefingWidget">
+    <div class="widget-head">
+      <h2 class="widget-title">📰 오늘의 건설·안전보건 브리핑</h2>
+      <span class="widget-sub" id="briefingDateSub">불러오는 중</span>
+    </div>
+    <div class="briefing-list" id="briefingList"></div>
+    <button class="prompt-row" id="briefingRefresh" type="button">
+      <span>🔄 새로고침</span>
+      <span class="prompt-arrow">→</span>
+    </button>
+  </section>
+
+  <main class="dash-grid">
+    <!-- Tasks -->
+    <section class="widget mint">
+      <div class="widget-head">
+        <h2 class="widget-title">📋 할 일 보드</h2>
+        <span class="widget-sub" id="taskCountSub">0개 남음</span>
+      </div>
+
+      <div class="filter-row" id="filterRow">
+        <button class="chip active" data-filter="all" type="button">전체</button>
+        <button class="chip" data-filter="업무" type="button">업무</button>
+        <button class="chip" data-filter="여행" type="button">여행</button>
+        <button class="chip" data-filter="자기개발" type="button">자기개발</button>
+        <button class="chip" data-filter="done" type="button">완료</button>
+      </div>
+
+      <div class="sub-filter-row hidden" id="subFilterRow">
+        <button class="sub-chip active" data-sub="all" type="button">전체</button>
+        <button class="sub-chip" data-sub="독서" type="button">📚 독서</button>
+        <button class="sub-chip" data-sub="운동" type="button">💪 운동</button>
+        <button class="sub-chip" data-sub="영상" type="button">🎬 영상</button>
+      </div>
+
+      <form class="add-form" id="addForm">
+        <input class="input" id="taskInput" type="text" placeholder="할 일 추가..." maxlength="80" aria-label="할 일" />
+        <select class="select-tag" id="taskTag" aria-label="분류">
+          <option value="업무">업무</option>
+          <option value="여행">여행</option>
+          <option value="자기개발 · 독서">독서</option>
+          <option value="자기개발 · 운동">운동</option>
+          <option value="자기개발 · 영상">영상</option>
+        </select>
+        <button class="pill-btn mint" type="submit">추가</button>
+      </form>
+
+      <div class="task-list" id="taskList"></div>
+    </section>
+
+    <!-- Focus Timer -->
+    <section class="widget yellow">
+      <div class="widget-head">
+        <h2 class="widget-title">⏱️ 집중 타이머</h2>
+        <span class="widget-sub" id="timerBadge">25분 모드</span>
+      </div>
+      <div class="timer-display" id="timerDisplay">25:00</div>
+      <div class="timer-desc" id="timerDesc">햄찌도 옆에서 조용히 서류 보고 있을게요</div>
+      <div class="timer-actions">
+        <button class="pill-btn yellow" id="timerToggle" type="button">집중 시작 ▶</button>
+        <button class="ghost-btn" id="timerReset" type="button">초기화</button>
+      </div>
+    </section>
+
+    <!-- Notes -->
+    <section class="widget lavender">
+      <div class="widget-head">
+        <h2 class="widget-title">📝 책상 위 메모</h2>
+        <span class="widget-sub" id="memoStatus">자동 저장됨</span>
+      </div>
+      <textarea class="memo-area" id="memoArea" placeholder="잊어버리기 전에 여기에 가볍게 적어 두세요..."></textarea>
+    </section>
+
+    <!-- TikTok & snacks -->
+    <section class="widget peach">
+      <div class="widget-head">
+        <h2 class="widget-title">🎬 햄찌 채널</h2>
+        <a class="widget-sub" href="https://www.tiktok.com/@mimac" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">@mimac ↗</a>
+      </div>
+      <div class="prompt-list">
+        <a class="prompt-row" href="https://www.tiktok.com/@mimac" target="_blank" rel="noopener noreferrer">
+          <span>🎬 틱톡 @mimac 영상 보러 가기</span>
+          <span class="prompt-arrow">→</span>
+        </a>
+        <button class="prompt-row" id="ideaBtn" type="button">
+          <span>💡 오늘 영상 아이디어 뽑기</span>
+          <span class="prompt-arrow">→</span>
+        </button>
+      </div>
+      <div class="snack-row">
+        <button class="ghost-btn" id="btnSunflower" type="button">🌻 해바라기씨</button>
+        <button class="ghost-btn" id="btnCoffee" type="button">☕ 커피 주기</button>
+      </div>
+    </section>
+
+    <!-- Hobbies -->
+    <section class="widget sky">
+      <div class="widget-head">
+        <h2 class="widget-title">💛 좋아하는 것들</h2>
+        <span class="widget-sub">취향 보드</span>
+      </div>
+      <div class="hobby-grid">
+        <button class="hobby-card" type="button" data-hobby="캠핑">
+          <span class="hobby-emoji">⛺</span>
+          <span class="hobby-name">캠핑</span>
+          <span class="hobby-sub">주말엔 텐트</span>
+        </button>
+        <button class="hobby-card" type="button" data-hobby="롯데 자이언츠">
+          <span class="hobby-emoji">⚾</span>
+          <span class="hobby-name">롯데 자이언츠</span>
+          <span class="hobby-sub">부산 사직 💛</span>
+        </button>
+        <button class="hobby-card" type="button" data-hobby="독서">
+          <span class="hobby-emoji">📚</span>
+          <span class="hobby-name">독서</span>
+          <span class="hobby-sub">하루 20분</span>
+        </button>
+        <button class="hobby-card" type="button" data-hobby="여행">
+          <span class="hobby-emoji">✈️</span>
+          <span class="hobby-name">국내·해외 여행</span>
+          <span class="hobby-sub">가볍게 떠나기</span>
+        </button>
+      </div>
+      <div class="prompt-list">
+        <a class="prompt-row" href="https://www.tiktok.com/@mimac" target="_blank" rel="noopener noreferrer">
+          <span>🎬 @mimac 채널 열기</span>
+          <span class="prompt-arrow">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <p class="footer-note">
+    할 일·메모·해바라기씨는 이 기기 브라우저에만 저장돼요.<br />
+    브리핑은 <code>briefing.json</code>에서 불러오고, 새로고침을 누르면 최신 내용으로 바뀝니다.
+  </p>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var TASK_PREFIX = "om_task_";
+      var SNACK_KEY = "om_snacks";
+      var MEMO_KEY = "om_memo";
+      var BRIEFING_KEY = "om_briefing";
+
+      var speechBubble = document.getElementById("speechBubble");
+      var officeHero = document.getElementById("officeHero");
+      var snackLabel = document.getElementById("snackLabel");
+      var snackPill = document.getElementById("snackPill");
+      var sunflowerStatVal = document.getElementById("sunflowerStatVal");
+      var taskStatVal = document.getElementById("taskStatVal");
+      var taskCountSub = document.getElementById("taskCountSub");
+      var workStateVal = document.getElementById("workStateVal");
+      var focusStatVal = document.getElementById("focusStatVal");
+      var filterRow = document.getElementById("filterRow");
+      var subFilterRow = document.getElementById("subFilterRow");
+      var addForm = document.getElementById("addForm");
+      var taskInput = document.getElementById("taskInput");
+      var taskTag = document.getElementById("taskTag");
+      var taskListEl = document.getElementById("taskList");
+      var memoArea = document.getElementById("memoArea");
+      var memoStatus = document.getElementById("memoStatus");
+      var btnSunflower = document.getElementById("btnSunflower");
+      var btnCoffee = document.getElementById("btnCoffee");
+      var timerDisplay = document.getElementById("timerDisplay");
+      var timerDesc = document.getElementById("timerDesc");
+      var timerToggle = document.getElementById("timerToggle");
+      var timerReset = document.getElementById("timerReset");
+      var briefingDateSub = document.getElementById("briefingDateSub");
+      var briefingListEl = document.getElementById("briefingList");
+      var briefingRefresh = document.getElementById("briefingRefresh");
+      var toastEl = document.getElementById("toast");
+      var installChip = document.getElementById("installChip");
+
+      var lineIdx = 0;
+      var currentFilter = "all";
+      var currentSubFilter = "all";
+      var secondsLeft = 25 * 60;
+      var timerId = null;
+      var toastTimer = null;
+
+      var lines = [
+        "오늘 챙길 일은 제가 책상 위에 다 올려 뒀어요 🐹💼",
+        "브리핑은 '새로고침'을 누르면 바로 최신으로 바뀌어요 📰",
+        "최강 롯데! ⚾ 사직에서 만나요!",
+        "별 쏟아지는 캠핑장에서 독서하는 밤, 상상만 해도 최고죠 ⛺📚",
+        "볼따구에 해바라기씨 하나만 넣어 주시면 일 더 열심히 할게요 🌻✨",
+        "25분 집중하고 5분은 스트레칭! 햄찌도 같이 늘어질게요 🧘"
+      ];
+
+      var ideas = [
+        "🎬 '건설현장 안전장비 3종 세트' 30초 쇼츠",
+        "🎬 '캠핑 짐 싸기 꿀팁' 롱폼 영상",
+        "🎬 '하루 20분 독서 루틴' 브이로그",
+        "🎬 '오늘의 한파 수칙' 카드뉴스 영상",
+        "🎬 '직장인 점심 메뉴 추천' 쇼츠"
+      ];
+
+      /* ---------- toast ---------- */
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 2200);
+      }
+
+      /* ---------- hero ---------- */
+      function updateWorkState() {
+        var h = new Date().getHours();
+        if (h >= 18 && h < 21) workStateVal.textContent = "마감 중";
+        else if (h >= 21 || h < 6) workStateVal.textContent = "야간 당직";
+        else workStateVal.textContent = "근무 중";
+      }
+
+      function spawnFloat(emoji) {
+        var el = document.createElement("span");
+        el.className = "float-emoji";
+        el.textContent = emoji;
+        el.style.left = (25 + Math.random() * 50) + "%";
+        el.style.top = (25 + Math.random() * 35) + "%";
+        officeHero.appendChild(el);
+        setTimeout(function () { el.remove(); }, 950);
+      }
+
+      function nextLine() {
+        lineIdx = (lineIdx + 1) % lines.length;
+        speechBubble.textContent = lines[lineIdx];
+      }
+
+      officeHero.addEventListener("click", function () {
+        nextLine();
+        spawnFloat("💛");
+      });
+      officeHero.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); nextLine(); spawnFloat("💛"); }
+      });
+      speechBubble.addEventListener("click", nextLine);
+
+      /* ---------- snacks ---------- */
+      function getSnacks() {
+        try {
+          var raw = localStorage.getItem(SNACK_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return { sunflower: 0, coffee: 0 };
+      }
+
+      function renderSnacks() {
+        var s = getSnacks();
+        snackLabel.textContent = "🌻 " + (s.sunflower || 0) + " · ☕ " + (s.coffee || 0);
+        sunflowerStatVal.textContent = (s.sunflower || 0) + "개";
+      }
+
+      function giveSnack(kind) {
+        var s = getSnacks();
+        if (kind === "sunflower") {
+          s.sunflower = (s.sunflower || 0) + 1;
+          spawnFloat("🌻");
+          spawnFloat("🧡");
+          speechBubble.textContent = "해바라기씨 냠냠!! 볼빵빵 충전 완료! 일 다 해치울게요 🌻✨";
+        } else {
+          s.coffee = (s.coffee || 0) + 1;
+          spawnFloat("☕");
+          spawnFloat("⚡");
+          speechBubble.textContent = "아아 수혈 완료! 쪼그만 손으로 열심히 타자 치고 있어요 ☕";
+        }
+        try { localStorage.setItem(SNACK_KEY, JSON.stringify(s)); } catch (e) {}
+        renderSnacks();
+      }
+
+      btnSunflower.addEventListener("click", function () { giveSnack("sunflower"); });
+      btnCoffee.addEventListener("click", function () { giveSnack("coffee"); });
+      snackPill.addEventListener("click", function () { giveSnack("sunflower"); });
+
+      /* ---------- tasks ---------- */
+      function getAllTasks() {
+        var out = [];
+        try {
+          for (var i = 0; i < localStorage.length; i++) {
+            var key = localStorage.key(i);
+            if (key && key.indexOf(TASK_PREFIX) === 0) {
+              try {
+                var obj = JSON.parse(localStorage.getItem(key));
+                if (obj && obj.title) {
+                  out.push({ key: key, title: obj.title, tag: obj.tag, due: obj.due, done: !!obj.done, order: obj.order || 0 });
+                }
+              } catch (e) {}
+            }
+          }
+        } catch (e) {}
+        out.sort(function (a, b) { return a.order - b.order; });
+        return out;
+      }
+
+      function renderTasks() {
+        var all = getAllTasks();
+        var openCount = all.filter(function (t) { return !t.done; }).length;
+        taskStatVal.textContent = openCount + "건";
+        taskCountSub.textContent = openCount + "개 남음";
+
+        var items = all.filter(function (t) {
+          var tag = t.tag || "업무";
+          if (currentFilter === "all") return !t.done;
+          if (currentFilter === "done") return t.done;
+          if (t.done) return false;
+          if (currentFilter === "여행") return tag === "여행" || tag === "캠핑";
+          if (currentFilter === "자기개발") {
+            if (tag.indexOf("자기개발") !== 0) return false;
+            if (currentSubFilter === "all") return true;
+            return tag.indexOf(currentSubFilter) > -1;
+          }
+          return tag === currentFilter;
+        });
+
+        taskListEl.innerHTML = "";
+        if (items.length === 0) {
+          var div = document.createElement("div");
+          div.className = "empty-msg";
+          div.textContent = currentFilter === "done"
+            ? "아직 완료한 일이 없어요."
+            : "남은 할 일이 없어요! 햄찌 잠깐 쳇바퀴 타도 될까요? 🐹";
+          taskListEl.appendChild(div);
+          return;
+        }
+
+        items.forEach(function (t) {
+          var row = document.createElement("div");
+          row.className = "task-item" + (t.done ? " done" : "");
+
+          var chk = document.createElement("button");
+          chk.className = "task-check";
+          chk.type = "button";
+          chk.textContent = t.done ? "✓" : "";
+          chk.setAttribute("aria-label", t.done ? "완료 취소" : "완료 표시");
+          chk.addEventListener("click", function () {
+            try {
+              localStorage.setItem(t.key, JSON.stringify({
+                title: t.title, tag: t.tag, due: t.due || "", done: !t.done, order: t.order
+              }));
+            } catch (e) {}
+            if (!t.done) {
+              spawnFloat("🎉");
+              speechBubble.textContent = "\"" + t.title + "\" 완료! 오늘도 하나씩 해내는 중이네요 👏";
+            }
+            renderTasks();
+          });
+
+          var body = document.createElement("div");
+          body.className = "task-body";
+
+          var title = document.createElement("div");
+          title.className = "task-title";
+          title.textContent = t.title;
+
+          var meta = document.createElement("div");
+          meta.className = "task-meta";
+          meta.textContent = t.due ? ((t.tag || "일상") + " · " + t.due) : (t.tag || "일상");
+
+          body.appendChild(title);
+          body.appendChild(meta);
+
+          var del = document.createElement("button");
+          del.className = "del-btn";
+          del.type = "button";
+          del.textContent = "×";
+          del.setAttribute("aria-label", "삭제");
+          del.addEventListener("click", function () {
+            try { localStorage.removeItem(t.key); } catch (e) {}
+            renderTasks();
+          });
+
+          row.appendChild(chk);
+          row.appendChild(body);
+          row.appendChild(del);
+          taskListEl.appendChild(row);
+        });
+      }
+
+      filterRow.addEventListener("click", function (e) {
+        var btn = e.target.closest(".chip");
+        if (!btn) return;
+        currentFilter = btn.dataset.filter;
+        Array.prototype.forEach.call(filterRow.querySelectorAll(".chip"), function (c) {
+          c.classList.toggle("active", c === btn);
+        });
+        subFilterRow.classList.toggle("hidden", currentFilter !== "자기개발");
+        if (currentFilter === "업무" || currentFilter === "여행") {
+          taskTag.value = currentFilter;
+        } else if (currentFilter === "자기개발" && currentSubFilter !== "all") {
+          taskTag.value = "자기개발 · " + currentSubFilter;
+        }
+        renderTasks();
+      });
+
+      subFilterRow.addEventListener("click", function (e) {
+        var btn = e.target.closest(".sub-chip");
+        if (!btn) return;
+        currentSubFilter = btn.dataset.sub;
+        Array.prototype.forEach.call(subFilterRow.querySelectorAll(".sub-chip"), function (c) {
+          c.classList.toggle("active", c === btn);
+        });
+        if (currentSubFilter !== "all") {
+          taskTag.value = "자기개발 · " + currentSubFilter;
+        }
+        renderTasks();
+      });
+
+      addForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var title = taskInput.value.trim();
+        if (!title) return;
+        try {
+          localStorage.setItem(TASK_PREFIX + Date.now(), JSON.stringify({
+            title: title,
+            tag: taskTag.value,
+            due: "",
+            done: false,
+            order: Date.now()
+          }));
+        } catch (e) {
+          toast("저장 공간이 부족해요. 오래된 항목을 정리해 주세요.");
+          return;
+        }
+        taskInput.value = "";
+        spawnFloat("📝");
+        speechBubble.textContent = "새 서류 접수 완료! 책상 위에 올려 뒀어요 📋";
+        renderTasks();
+      });
+
+      /* ---------- memo ---------- */
+      try {
+        var savedMemo = localStorage.getItem(MEMO_KEY);
+        if (savedMemo !== null) memoArea.value = savedMemo;
+      } catch (e) {}
+
+      var memoTimer = null;
+      memoArea.addEventListener("input", function () {
+        memoStatus.textContent = "저장 중...";
+        clearTimeout(memoTimer);
+        memoTimer = setTimeout(function () {
+          try {
+            localStorage.setItem(MEMO_KEY, memoArea.value);
+            memoStatus.textContent = "자동 저장됨";
+          } catch (e) {
+            memoStatus.textContent = "저장 실패";
+          }
+        }, 250);
+      });
+
+      /* ---------- timer ---------- */
+      function formatTime(sec) {
+        var m = String(Math.floor(sec / 60)).padStart(2, "0");
+        var s = String(sec % 60).padStart(2, "0");
+        return m + ":" + s;
+      }
+
+      function renderTimer() {
+        timerDisplay.textContent = formatTime(secondsLeft);
+        document.title = (timerId ? "⏱ " + formatTime(secondsLeft) + " · " : "") + "오복댕미니미";
+      }
+
+      timerToggle.addEventListener("click", function () {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+          timerToggle.textContent = "계속하기 ▶";
+          focusStatVal.textContent = "일시정지";
+          timerDesc.textContent = "잠깐 쉬었다가 이어서 달려요";
+        } else {
+          timerToggle.textContent = "일시정지 ⏸";
+          focusStatVal.textContent = "집중 중";
+          timerDesc.textContent = "햄찌도 옆에서 조용히 서류 보고 있어요";
+          timerId = setInterval(function () {
+            if (secondsLeft > 0) {
+              secondsLeft -= 1;
+              renderTimer();
+            } else {
+              clearInterval(timerId);
+              timerId = null;
+              timerToggle.textContent = "집중 시작 ▶";
+              focusStatVal.textContent = "완료!";
+              timerDesc.textContent = "25분 집중 끝! 잠깐 스트레칭하세요 🎉";
+              spawnFloat("🎉");
+              toast("⏱ 25분 집중 완료! 스트레칭 한 번 하고 이어 가요 🐹");
+              renderTimer();
+            }
+          }, 1000);
+        }
+        renderTimer();
+      });
+
+      timerReset.addEventListener("click", function () {
+        clearInterval(timerId);
+        timerId = null;
+        secondsLeft = 25 * 60;
+        timerToggle.textContent = "집중 시작 ▶";
+        focusStatVal.textContent = "대기";
+        timerDesc.textContent = "햄찌도 옆에서 조용히 서류 보고 있을게요";
+        renderTimer();
+      });
+
+      document.getElementById("statTimer").addEventListener("click", function () {
+        document.querySelector(".widget.yellow").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      document.getElementById("statTasks").addEventListener("click", function () {
+        document.querySelector(".widget.mint").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      document.getElementById("statSnack").addEventListener("click", function () {
+        giveSnack("sunflower");
+      });
+
+      /* ---------- briefing ---------- */
+      function renderBriefing(data, fromCache) {
+        briefingListEl.innerHTML = "";
+        if (!data || !Array.isArray(data.items) || data.items.length === 0) {
+          briefingDateSub.textContent = "브리핑 없음";
+          var empty = document.createElement("div");
+          empty.className = "empty-msg";
+          empty.textContent = "아직 오늘의 브리핑이 올라오지 않았어요 📰";
+          briefingListEl.appendChild(empty);
+          return;
+        }
+
+        briefingDateSub.textContent = (data.date || "오늘") + (fromCache ? " · 저장본" : "");
+        data.items.forEach(function (item) {
+          var el = document.createElement(item.url ? "a" : "div");
+          el.className = "briefing-item";
+          if (item.url) {
+            el.href = item.url;
+            el.target = "_blank";
+            el.rel = "noopener noreferrer";
+          }
+
+          var tag = document.createElement("span");
+          tag.className = "briefing-tag";
+          tag.textContent = item.tag || "브리핑";
+
+          var title = document.createElement("div");
+          title.className = "briefing-title";
+          title.textContent = item.title || "";
+
+          el.appendChild(tag);
+          el.appendChild(title);
+
+          if (item.summary) {
+            var summary = document.createElement("div");
+            summary.className = "briefing-summary";
+            summary.textContent = item.summary;
+            el.appendChild(summary);
+          }
+          briefingListEl.appendChild(el);
+        });
+      }
+
+      function readCachedBriefing() {
+        try {
+          var raw = localStorage.getItem(BRIEFING_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return null;
+      }
+
+      function loadBriefing(announce) {
+        briefingDateSub.textContent = "불러오는 중";
+        fetch("briefing.json?t=" + Date.now(), { cache: "no-store" })
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            if (!data || !Array.isArray(data.items)) throw new Error("형식 오류");
+            renderBriefing(data, false);
+            try { localStorage.setItem(BRIEFING_KEY, JSON.stringify(data)); } catch (e) {}
+            if (announce) toast("📰 오늘의 브리핑을 새로 불러왔어요!");
+          })
+          .catch(function () {
+            var cached = readCachedBriefing();
+            if (cached) {
+              renderBriefing(cached, true);
+              if (announce) toast("네트워크가 없어 저장된 브리핑을 보여 드려요");
+            } else {
+              briefingDateSub.textContent = "불러오기 실패";
+              briefingListEl.innerHTML = "";
+              var box = document.createElement("div");
+              box.className = "empty-msg";
+              box.textContent = "브리핑을 불러오지 못했어요. 잠시 뒤 '새로고침'을 눌러 주세요.";
+              briefingListEl.appendChild(box);
+              if (announce) toast("브리핑을 불러오지 못했어요");
+            }
+          });
+      }
+
+      briefingRefresh.addEventListener("click", function () {
+        briefingRefresh.disabled = true;
+        loadBriefing(true);
+        setTimeout(function () { briefingRefresh.disabled = false; }, 1200);
+      });
+
+      /* ---------- hobbies / ideas ---------- */
+      Array.prototype.forEach.call(document.querySelectorAll(".hobby-card"), function (card) {
+        card.addEventListener("click", function () {
+          var hobby = card.dataset.hobby;
+          var tips = {
+            "캠핑": "⛺ 캠핑 준비물은 '할 일 보드'에 여행으로 추가해 두면 안 잊어요!",
+            "롯데 자이언츠": "⚾ 사직 경기 일정은 구단 앱에서 확인하고, 티켓은 미리 알림 맞춰 두세요!",
+            "독서": "📚 하루 20분! 집중 타이머 25분과 함께면 딱 좋아요.",
+            "여행": "✈️ 여행 계획은 할 일 보드에 '여행' 태그로 모아 두세요!"
+          };
+          toast(tips[hobby] || "좋아하는 일엔 늘 시간을 남겨 두세요 💛");
+        });
+      });
+
+      document.getElementById("ideaBtn").addEventListener("click", function () {
+        var pick = ideas[Math.floor(Math.random() * ideas.length)];
+        toast(pick);
+      });
+
+      /* ---------- install ---------- */
+      var deferredPrompt = null;
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (!window.matchMedia("(display-mode: standalone)").matches) {
+          installChip.hidden = false;
+        }
+      });
+
+      installChip.addEventListener("click", function () {
+        if (!deferredPrompt) {
+          toast("브라우저 메뉴에서 '홈 화면에 추가'를 눌러 주세요 📲");
+          return;
+        }
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function (choice) {
+          if (choice && choice.outcome === "accepted") toast("오복댕미니미를 홈 화면에 추가했어요! 🐹");
+          deferredPrompt = null;
+          installChip.hidden = true;
+        }).catch(function () {});
+      });
+
+      window.addEventListener("appinstalled", function () {
+        installChip.hidden = true;
+        toast("설치 완료! 홈 화면에서 만나요 🐹");
+      });
+
+      /* ---------- service worker ---------- */
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("sw.js").catch(function () {});
+        });
+      }
+
+      /* ---------- boot ---------- */
+      updateWorkState();
+      renderSnacks();
+      renderTasks();
+      renderTimer();
+      loadBriefing(false);
+      setTimeout(function () {
+        if (briefingDateSub.textContent === "불러오는 중") loadBriefing(false);
+      }, 4000);
+    })();
+  </script>
+</body>
+</html>
