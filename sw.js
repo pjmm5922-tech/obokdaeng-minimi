@@ -1,17 +1,17 @@
 /* 오복댕미니미 service worker
    network-first: 항상 최신 briefing.json / index.html을 먼저 받아오고,
    네트워크가 없을 때만 캐시로 대신 보여 줍니다. */
-const CACHE = "obokdaeng-minimi-v1";
+const CACHE = "obokdaeng-minimi-v3";
 const CORE = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./office.jpg",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./icon-maskable-512.png",
-  "./apple-touch-icon.png",
-  "./favicon.png"
+  "./icon-192.png?v=wink2",
+  "./icon-512.png?v=wink2",
+  "./icon-maskable-512.png?v=wink2",
+  "./apple-touch-icon.png?v=wink2",
+  "./favicon.png?v=wink2"
 ];
 
 self.addEventListener("install", (event) => {
